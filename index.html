@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador 40 - Cartas</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #27ae60; /* Fondo verde oscuro */
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr); /* 5 columnas para las cartas */
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .card-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        .decrement-btn {
+            width: 60px; /* Tamaño del cuadrado */
+            height: 60px; /* Tamaño del cuadrado */
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.8em; /* Tamaño de la letra del botón */
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .decrement-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        .decrement-btn:active {
+            transform: translateY(0);
+        }
+        .count {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #555;
+            min-width: 20px; /* Para que no se mueva al cambiar a 0 */
+        }
+        .count.zero {
+            color: #e74c3c; /* Color rojo para cuando llega a cero */
+        }
+        .control-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        #read-btn, #reset-btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        #read-btn {
+            background-color: #2ecc71; /* Verde para decir conteo */
+            color: white;
+        }
+        #read-btn:hover {
+            background-color: #27ae60;
+        }
+        #reset-btn {
+            background-color: #95a5a6; /* Gris para reiniciar */
+            color: white;
+        }
+        #reset-btn:hover {
+            background-color: #7f8c8d;
+        }
+        .instructions {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            font-size: 0.9em;
+            color: #666;
+            line-height: 1.5;
+            text-align: left;
+        }
+        .instructions strong {
+            color: #333;
+        }
+
+        /* Asegurar que las tarjetas J, Q, K estén en la misma línea visual */
+        .card-grid:nth-child(2) { /* Selecciona el segundo grid de cartas si hay dos */
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Contador de Cartas</h1>
+
+        <div class="card-grid">
+            <div class="card-item">
+                <button class="decrement-btn" data-card="A">A</button>
+                <div class="count" id="count-A">4</div>
+            </div>
+            <div class="card-item">
+                <button class="decrement-btn" data-card="2">2</button>
+                <div class="count" id="count-2">4</div>
+            </div>
+            <div class="card-item">
+                <button class="decrement-btn" data-card="3">3</button>
+                <div class="count" id="count-3">4</div>
+            </div>
+            <div class="card-item">
+                <button class="decrement-btn" data-card="4">4</button>
+                <div class="count" id="count-4">4</div>
+            </div>
+            <div class="card-item">
+                <button class="decrement-btn" data-card="5">5</button>
+                <div class="count" id="count-5">4</div>
+            </div>
+        </div>
+
+        <div class="card-grid">
+            <div class="card-item">
+                <button class="decrement-btn" data-card="6">6</button>
+                <div class="count" id="count-6">4</div>
+            </div>
+            <div class="card-item">
+                <button class="decrement-btn" data-card="7">7</button>
+                <div class="count" id="count-7">4</div>
+            </div>
+            <div class="card-item">
+                <button class="decrement-btn" data-card="J">J</button>
+                <div class="count" id="count-J">4</div>
+            </div>
+            <div class="card-item">
+                <button class="decrement-btn" data-card="Q">Q</button>
+                <div class="count" id="count-Q">4</div>
+            </div>
+            <div class="card-item">
+                <button class="decrement-btn" data-card="K">K</button>
+                <div class="count" id="count-K">4</div>
+            </div>
+        </div>
+
+        <div class="control-buttons">
+            <button id="read-btn"><span>&#128266;</span> Decir conteo</button>
+            <button id="reset-btn"><span>&#128472;</span> Reiniciar</button>
+        </div>
+
+        <div class="instructions">
+            <strong>Instrucciones:</strong> Haz clic en cada carta para restar una unidad. Usa "Decir conteo" para escuchar cuántas quedan de cada una.
+        </div>
+    </div>
+
+    <script>
+        // Mapeo de valores para la voz (Speech Synthesis)
+        const cardNames = {
+            'A': 'As', '2': 'Dos', '3': 'Tres', '4': 'Cuatro',
+            '5': 'Cinco', '6': 'Seis', '7': 'Siete',
+            'J': 'Jota', 'Q': 'Caballo', 'K': 'Rey'
+        };
+        const cardValues = ['A', '2', '3', '4', '5', '6', '7', 'J', 'Q', 'K'];
+
+        // Función para decrementar el valor de la carta
+        document.querySelectorAll('.decrement-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.dataset.card;
+                const countElement = document.getElementById(`count-${card}`);
+                let currentCount = parseInt(countElement.textContent);
+
+                if (currentCount > 0) {
+                    currentCount--;
+                    countElement.textContent = currentCount;
+                    // Añadir/quitar clase 'zero' para cambiar el color
+                    if (currentCount === 0) {
+                        countElement.classList.add('zero');
+                    }
+                }
+            });
+        });
+
+        // Función para leer el conteo actual en voz alta
+        document.getElementById('read-btn').addEventListener('click', function() {
+            if ('speechSynthesis' in window) {
+                let speechText = "Conteo actual: ";
+                let cardsRemaining = false; // Bandera para saber si quedan cartas
+
+                cardValues.forEach(card => {
+                    const count = parseInt(document.getElementById(`count-${card}`).textContent);
+                    let name = cardNames[card];
+                    
+                    if (count > 0) {
+                        cardsRemaining = true;
+                        // Ajustar para plural
+                        let pluralName = name;
+                        if (count > 1) {
+                            if (name === 'As') pluralName = 'Ases';
+                            else if (name === 'Dos') pluralName = 'Doses';
+                            else if (name === 'Jota') pluralName = 'Jotas';
+                            else if (name === 'Caballo') pluralName = 'Caballos';
+                            else if (name === 'Rey') pluralName = 'Reyes';
+                            else pluralName += 's'; // Para la mayoría de los números
+                        }
+                        speechText += `${count} ${pluralName}, `;
+                    }
+                });
+                
+                if (!cardsRemaining) {
+                    speechText = "Todas las cartas clave han sido jugadas. La mesa está agotada.";
+                } else {
+                    // Eliminar la última coma y espacio si hay cartas
+                    speechText = speechText.slice(0, -2);
+                }
+
+                const utterance = new SpeechSynthesisUtterance(speechText);
+                utterance.lang = 'es-ES'; // Asegura la pronunciación en español
+                
+                // Configuración para que suene más natural (opcional)
+                utterance.rate = 1.1; // Velocidad de habla
+                utterance.pitch = 1; // Tono
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Tu navegador no soporta la síntesis de voz.');
+            }
+        });
+
+        // Función para reiniciar el conteo
+        document.getElementById('reset-btn').addEventListener('click', function() {
+            if (confirm("¿Estás seguro de que quieres reiniciar el conteo para una nueva mano?")) {
+                cardValues.forEach(card => {
+                    const countElement = document.getElementById(`count-${card}`);
+                    countElement.textContent = '4';
+                    countElement.classList.remove('zero'); // Quitar clase 'zero'
+                });
+                alert('Conteo reiniciado a 40 cartas.');
+            }
+        });
+
+    </script>
+</body>
+</html>
